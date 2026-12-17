@@ -3,8 +3,5 @@
   functions = "netlify/functions"
   command = "node build.js"
 
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/api/:splat"
-  status = 200
-  force = true
+[build.environment]
+  NODE_VERSION = "22"
