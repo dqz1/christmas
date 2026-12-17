@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#040817">
+<title>你要的圣诞礼物</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<section class="screen active" id="screen-intro">
+  <div class="intro-inner">
+    <div class="orn">&#10022; &#10023; &#10022;</div>
+    <h1 class="title">
+      <span class="title-line1">你要的圣诞礼物</span>
+      <span class="title-line2">我从圣诞老人手里给你偷来了</span>
+    </h1>
+    <p class="subtitle">A Christmas Gift For You</p>
+    <button class="btn-glow" id="btn-enter">点击进入</button>
+  </div>
+</section>
+
+<section class="screen" id="screen-password">
+  <div class="card">
+    <div class="card-orn">&#10022;</div>
+    <h2>请说出通关密语</h2>
+    <p class="muted">输入专属密码，开启你的圣诞之夜</p>
+    <input id="pwd" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="&#183;&#183;&#183;&#183;&#183;&#183;&#183;&#183;">
+    <button class="btn-solid" id="btn-unlock">进入圣诞夜</button>
+    <p class="err" id="pwd-error"></p>
+  </div>
+</section>
+
+<section class="screen" id="screen-main">
+  <canvas id="tree"></canvas>
+
+  <div class="main-title">
+    <h1>Merry Christmas</h1>
+    <p>致 赵翌含</p>
+  </div>
+  <div class="main-tagline">愿你所愿皆成 · 岁岁平安</div>
+
+  <button class="icon-btn" id="btn-music" aria-label="开启音乐" title="Merry Christmas">
+    <svg viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.4L13 19V5L7.4 9.5H4z"/>
+      <g class="waves">
+        <path d="M16 8.6a5 5 0 0 1 0 6.8"/>
+        <path d="M18.4 6.2a8.4 8.4 0 0 1 0 11.6"/>
+      </g>
+      <path class="slash" d="M5 20 L19 4"/>
+    </svg>
+  </button>
+
+  <button id="btn-admin" title="管理员入口">&#10022;</button>
+
+  <button class="envelope-btn" id="btn-envelope" aria-label="写下圣诞愿望">
+    <svg viewBox="0 0 64 48">
+      <rect x="3" y="7" width="58" height="38" rx="6"/>
+      <path d="M5 11 L32 30 L59 11"/>
+      <path d="M5 40 L24 24"/>
+      <path d="M59 40 L40 24"/>
+    </svg>
+    <span class="tip">写下愿望</span>
+  </button>
+
+  <div class="modal-mask" id="wish-mask">
+    <div class="modal">
+      <button class="modal-close" data-close="wish-mask">&#10005;</button>
+      <h3>您的圣诞愿望是</h3>
+      <p class="muted">把它交给圣诞树，愿望会悄悄发芽</p>
+      <textarea id="wish-text" maxlength="300" placeholder="在这里写下你的圣诞愿望..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-text" id="btn-wish-cancel">取消</button>
+        <button class="btn-solid" id="btn-wish-submit">提交</button>
+      </div>
+      <p class="err" id="wish-error"></p>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="done-mask">
+    <div class="modal done-modal">
+      <span class="spark s1">&#10022;</span>
+      <span class="spark s2">&#10023;</span>
+      <span class="spark s3">&#10022;</span>
+      <span class="spark s4">&#10023;</span>
+      <h2 class="done-title">所愿皆成</h2>
+      <p class="done-sub">MERRY CHRISTMAS</p>
+      <button class="btn-solid" id="btn-done-ok">太好了</button>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="admin-mask">
+    <div class="modal admin-modal">
+      <button class="modal-close" data-close="admin-mask">&#10005;</button>
+      <h3>圣诞愿望管理</h3>
+      <div id="admin-login">
+        <p class="muted">请输入管理员密码</p>
+        <input id="admin-pwd" class="small-input" type="password" autocomplete="off" placeholder="管理员密码">
+        <button class="btn-solid full" id="admin-login-btn">查看所有人的愿望</button>
+        <p class="err" id="admin-error"></p>
+      </div>
+      <div id="admin-list-wrap" hidden>
+        <div class="admin-head">
+          <span class="muted" id="wish-count"></span>
+          <button class="btn-text" id="btn-clear">清空全部</button>
+        </div>
+        <div class="wish-list" id="wish-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
